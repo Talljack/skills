@@ -1,0 +1,5 @@
+.DS_Store
+*.auth-state.json
+.env
+.env.*
+!.env.example
