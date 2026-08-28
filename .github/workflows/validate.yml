@@ -13,3 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate skill metadata
         run: ./scripts/validate-skills.sh
+      - name: Validate installer syntax
+        run: bash -n scripts/install.sh scripts/smoke-test-installer.sh
+      - name: Smoke test installer paths
+        run: ./scripts/smoke-test-installer.sh

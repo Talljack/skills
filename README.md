@@ -1,6 +1,6 @@
 # Skills
 
-Reusable Codex skills for focused workflows.
+Reusable Agent Skills for focused workflows. Skills in this repository follow the open `SKILL.md` format and work with Codex, Claude Code, OpenCode, Gemini CLI, and Hermes Agent.
 
 ## Included Skills
 
@@ -10,14 +10,35 @@ Reusable Codex skills for focused workflows.
 
 ## Install
 
-Clone this repository and copy a skill folder into your Codex skills directory:
+Clone this repository, then use the installer to copy a skill to your chosen agent's native skill directory:
 
 ```bash
 git clone https://github.com/Talljack/skills.git
-cp -R skills/skills/notion-diary-correction ~/.codex/skills/
+cd skills
+./scripts/install.sh notion-diary-correction --tool codex
 ```
 
-Restart Codex or start a new task after installing. The skill can then be invoked as `$notion-diary-correction` or selected automatically for matching requests.
+The installer never overwrites an existing skill unless you pass `--force`.
+
+### Supported Agents
+
+| Agent | Default install location | Install command |
+| --- | --- | --- |
+| Codex | `~/.agents/skills` | `./scripts/install.sh notion-diary-correction --tool codex` |
+| Claude Code | `~/.claude/skills` | `./scripts/install.sh notion-diary-correction --tool claude-code` |
+| OpenCode | `~/.config/opencode/skills` | `./scripts/install.sh notion-diary-correction --tool opencode` |
+| Gemini CLI | `./.gemini/skills` in the current project | `./scripts/install.sh notion-diary-correction --tool gemini-cli` |
+| Hermes Agent | `~/.hermes/skills` | `./scripts/install.sh notion-diary-correction --tool hermes` |
+
+To install into a specific project, use `--project` with Codex, Claude Code, OpenCode, or Gemini CLI:
+
+```bash
+./scripts/install.sh notion-diary-correction --tool claude-code --project /path/to/project
+```
+
+Use `--tool all` to install to every supported agent's default location. Gemini CLI is installed in the current directory's `.gemini/skills` folder in this mode.
+
+See [Compatibility](docs/COMPATIBILITY.md) for discovery paths, behavior, and official documentation links.
 
 ## Repository Layout
 
@@ -27,7 +48,8 @@ skills/
 │   └── notion-diary-correction/
 │       ├── SKILL.md              # Skill instructions
 │       └── agents/openai.yaml    # Optional Codex UI metadata
-├── scripts/validate-skills.sh    # Lightweight repository validation
+├── scripts/                      # Install and validation utilities
+├── docs/COMPATIBILITY.md         # Agent-specific installation details
 └── .github/workflows/validate.yml
 ```
 
@@ -37,6 +59,7 @@ Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md), keep 
 
 ```bash
 ./scripts/validate-skills.sh
+./scripts/smoke-test-installer.sh
 ```
 
 ## Security
