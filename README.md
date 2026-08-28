@@ -6,7 +6,7 @@ Reusable Agent Skills for focused workflows. Skills in this repository follow th
 
 | Skill | Description |
 | --- | --- |
-| [`notion-diary-correction`](skills/notion-diary-correction/SKILL.md) | Correct English diary entries in Notion, preserve the original, and add a polished American-English version with Chinese explanations. |
+| [`notion-diary-correction`](skills/notion-diary-correction/README.md) | Correct English diary entries in Notion, preserve the original, and add a polished American-English version with Chinese explanations. |
 
 ## Install
 
