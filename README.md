@@ -18,7 +18,7 @@ cd skills
 ./scripts/install.sh product-readme-writer --tool claude-code
 ```
 
-## Included Skills (13)
+## Included Skills (18)
 
 ### Adversarial Review & Execution
 
@@ -47,11 +47,21 @@ cd skills
 
 | Skill | Description |
 | --- | --- |
+| [`saas-indie-growth-playbook`](skills/saas-indie-growth-playbook/SKILL.md) | End-to-end indie Web SaaS playbook across positioning, Next.js + Supabase + Stripe/Creem + Vercel build, and multi-platform launch distribution. |
 | [`saas-security-audit`](skills/saas-security-audit/SKILL.md) | Pre-launch security, billing, data-integrity, AI cost-control, SEO, and 390px mobile / Light-Dark UX red-line audit for Next.js + Supabase SaaS. |
 | [`saas-stripe-billing-loop`](skills/saas-stripe-billing-loop/SKILL.md) | Production-safe Stripe / Creem payment loop: authenticated checkout, idempotent 5-event webhooks with Lifetime protection, Billing Portal, and live smoke tests. |
 | [`saas-og-viral-assets`](skills/saas-og-viral-assets/SKILL.md) | Multi-size dynamic `next/og` posters, DB-backed SVG trust badges, and 1-line Shadow-DOM embeddable widgets with `?ref=` attribution. |
 | [`ios-indie-app-workflow`](skills/ios-indie-app-workflow/SKILL.md) | Complete 8-stage indie iOS app lifecycle workflow from idea & HTML design boards to Swift 6 + StoreKit 2 + real-device QA & App Store launch. |
 | [`ios-indie-growth-playbook`](skills/ios-indie-growth-playbook/SKILL.md) | Reusable indie iOS app monetization, StoreKit 2 paywalls, scheduled AI triggers, ASO, retention, JSON backup/restore, and App Store release checklists. |
+
+### Indie Growth, Curation & Zero-Leak Secrets
+
+| Skill | Description |
+| --- | --- |
+| [`keybox-secrets`](skills/keybox-secrets/SKILL.md) | Zero-leak secrets workflow for AI Agents using KeyBox (`keybox` MCP server and `kb` CLI) so plaintext API keys never enter LLM context or `.env` files. |
+| [`indie-content-repurposer`](skills/indie-content-repurposer/SKILL.md) | Repurpose a single product launch, milestone, or curated tool into platform-native, zero-AI-cliché posts for X, Xiaohongshu, Jike, and V2EX. |
+| [`indie-story-curator`](skills/indie-story-curator/SKILL.md) | Discover, verify, and synthesize real profitable indie hacker projects and founder growth stories into structured bilingual teardowns. |
+| [`indie-toolkit-curator`](skills/indie-toolkit-curator/SKILL.md) | Discover, filter, deduplicate, and structure high-signal indie dev tools, Agent Skills, MCP servers, and AI cost-control utilities. |
 
 ## Supported Agents
 
