@@ -1,0 +1,37 @@
+{
+  "skill": "product-readme-writer",
+  "should_trigger": [
+    {
+      "prompt": "帮我重写这个开源仓库的 README.md 和 README_zh.md，让开发者 5 秒内看懂并愿意点 Star"
+    },
+    {
+      "prompt": "Write a high-converting GitHub README for our CLI tool grounded in package.json and real flags"
+    },
+    {
+      "prompt": "帮我审计一下当前项目的 README.md，看看有哪些 AI 套话、断链或者首屏问题"
+    },
+    {
+      "prompt": "Optimize our bilingual README.md and README_zh.md before launching on Product Hunt"
+    },
+    {
+      "prompt": "只帮我生成这个仓库的 GitHub-safe Hero SVG 和架构图片段，不要改现有 README 文案"
+    }
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "把我们上周发布 iOS App 的踩坑经历写成一篇 3000 字技术博客"
+    },
+    {
+      "prompt": "帮我把这次版本更新改写成小红书、即刻、V2EX 和 X 的四平台宣发文案"
+    },
+    {
+      "prompt": "上线前帮我体检一下 Next.js + Supabase SaaS 的支付回调和 SSRF 漏洞"
+    },
+    {
+      "prompt": "帮我做一个 16:9 的技术原理科普信息图并发布到 Notion"
+    },
+    {
+      "prompt": "Review this SwiftUI view for StoreKit 2 paywall compliance"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "skill": "saas-security-audit",
+  "should_trigger": [
+    {
+      "prompt": "上线前帮我做一次 Next.js + Supabase + Stripe Web SaaS 的安全和红线体检"
+    },
+    {
+      "prompt": "Audit my SaaS before launch: check paywall bypass, cron auth, Stripe webhook idempotency, and SSRF"
+    },
+    {
+      "prompt": "刚加完 AI 生成器和公开徽章接口，帮我排查有没有额度刷爆或 URL 参数伪造漏洞"
+    },
+    {
+      "prompt": "Check our Vercel SaaS for security/payment bugs, robots.txt leaks, and 390px mobile overflow"
+    },
+    {
+      "prompt": "上线前体检：验证我们的 /api/checkout、/api/cron 和 /api/og 接口有没有权限或缓存坑"
+    }
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "帮我给这个 GitHub 仓库写一份中英文双语 README"
+    },
+    {
+      "prompt": "Review my iOS SwiftUI app's StoreKit 2 free trial paywall and App Store Connect screenshots"
+    },
+    {
+      "prompt": "把我们这个产品上线里程碑改写成小红书、即刻、V2EX 和 X 的推广文案"
+    },
+    {
+      "prompt": "用通俗类比讲明白 Transformer 的 Self-Attention 机制"
+    },
+    {
+      "prompt": "帮我把这篇技术博客拿去给技术大拿和小白做两轮对抗评审"
+    }
+  ]
+}

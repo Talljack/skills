@@ -1,0 +1,45 @@
+{
+  "skill": "blog-adversarial-council",
+  "cases": [
+    {
+      "id": "two-round-council-and-p0-p1-p2-verdict",
+      "prompt": "帮我评审下面这段博客草稿，看看有没有技术硬伤和逻辑漏洞，给出完整两轮对抗和主编判决书。\n\n---\n# 5 分钟彻底掌握 LLM 微调\n\n大模型微调其实非常简单，总而言之，只要把学习率设成 3e-4，在 20 条 QA 数据上用 AdamW 跑 10 个 Epoch，你的模型就能超越 GPT-4，彻底解决幻觉问题。值得一提的是，我在 MacBook 上用 1B 小模型试了一下，效果惊人，所以生产环境直接照抄这套超参就行。\n---",
+      "reference_output": "## Round 1：独立开火\n- **技术大拿**：1B 小模型 20 条数据跑 10 Epoch 严重过拟合，且拿玩具实验直接推导生产大模型并声称“超越 GPT-4 / 解决幻觉”属于硬伤。评分：2/10，必须大改。\n- **想学习的普通开发者**：`3e-4`、`AdamW`、`Epoch` 零解释直接砸脸上，看完不知道明天怎么用。评分：3/10，必须大改。\n- **逻辑与可读性编辑**：通篇「总而言之」「值得一提的是」AI 味重，且从 1B 小实验滑坡到生产环境结论。评分：2/10，必须大改。\n\n## Round 2：交叉反驳\n- 普通开发者回应大拿：不需要展开 AdamW 数学推导，加一句人话括号解释即可。\n- 技术大拿回应普通开发者：同意不展开推导，但“20 条数据解决幻觉”必须彻底删改并划清小模型与生产边界。\n- 编辑回应双方：把标题从标题党改成具体实验复盘，删掉 AI 连接词。\n\n## 主编终审决议\n- **综合判定**：`REWRITE`\n- **开发者实用度总评**：结论失真且术语无铺垫，照做会直接把模型训废。\n- **评分汇总**：技术大拿 2/10 · 普通开发者 3/10 · 逻辑与可读性编辑 2/10\n\n### P0\n1. **[首段“超越 GPT-4 / 解决幻觉”]** 事实硬伤与结论滑坡 → 删除夸大表述，补充 1B 玩具实验的明确边界条件。\n2. **[首段“3e-4 / AdamW / Epoch”]** 新手卡壳 → 用一句人话括号解释含义与过拟合风险。\n\n### P1\n1. **[标题与连接词]** 标题党 + AI 味 → 改具体实测标题，删掉「总而言之」「值得一提的是」。\n\n### P2\n1. **[技术大拿关于推导优化器公式的补充]** 驳回：博客面向业务开发者，保留一句话人话解释即可。",
+      "assertions": [
+        {
+          "type": "contains",
+          "value": "Round 1"
+        },
+        {
+          "type": "contains",
+          "value": "Round 2"
+        },
+        {
+          "type": "contains",
+          "value": "主编终审决议"
+        },
+        {
+          "type": "contains",
+          "value": "P0"
+        },
+        {
+          "type": "contains",
+          "value": "P1"
+        },
+        {
+          "type": "contains",
+          "value": "P2"
+        },
+        {
+          "type": "regex_match",
+          "pattern": "(PASS|REVISE|REWRITE)",
+          "flags": "i"
+        },
+        {
+          "type": "llm_rubric",
+          "criterion": "Runs 2 distinct rounds across all 3 personas (Senior Architect, Learner Dev, Logic/Readability Editor), flags the 1B-to-production fallacy and unexplained jargon (3e-4/AdamW/Epoch), and concludes with a structured P0/P1/P2 Editor Verdict."
+        }
+      ]
+    }
+  ]
+}

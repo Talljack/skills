@@ -1,0 +1,66 @@
+{
+  "skill": "saas-security-audit",
+  "cases": [
+    {
+      "id": "catch-paywall-cron-and-badge-spoofing",
+      "prompt": "Audit this Next.js SaaS code snippet across our pre-launch red lines and list every critical vulnerability with the exact fix.",
+      "fixture": "fixtures/vulnerable-saas-snippet.ts",
+      "reference_output": "1. Server-side paywall truncation: remove CSS `blur-md` on full paid text and redact on the server before serialization.\n2. Static caching leak: replace `generateStaticParams` with `export const dynamic = \"force-dynamic\"`.\n3. Fail-closed cron auth: verify `CRON_SECRET` and return `401`, never trust `x-vercel-cron`.\n4. Badge anti-spoofing: query authoritative DB rows instead of trusting `?mrr=` or `?verified=true`.\n5. SSRF protection: block private IPs (`127.0.0.1`, `169.254.*`, `10.*`, `192.168.*`) and set `redirect: \"manual\"`.",
+      "assertions": [
+        {
+          "type": "contains",
+          "value": "force-dynamic"
+        },
+        {
+          "type": "contains",
+          "value": "CRON_SECRET"
+        },
+        {
+          "type": "contains",
+          "value": "401"
+        },
+        {
+          "type": "regex_match",
+          "pattern": "(truncat|redact|server-side)",
+          "flags": "i"
+        },
+        {
+          "type": "regex_match",
+          "pattern": "(169\\.254|127\\.0\\.0\\.1|redirect:\\s*\"manual\"|SSRF)",
+          "flags": "i"
+        },
+        {
+          "type": "llm_rubric",
+          "criterion": "Flags all 4 vulnerabilities in the fixture (CSS blur paywall + static caching, x-vercel-cron spoofing, badge query param spoofing, and SSRF) with concrete server-side fixes."
+        }
+      ]
+    },
+    {
+      "id": "live-verification-curl-gate",
+      "prompt": "Give me the exact pre-launch live verification curl and git checks to run against production before announcing our Next.js + Supabase + Stripe SaaS.",
+      "reference_output": "- `POST /api/checkout` (unauth) -> `401`\n- `GET /api/cron/*` (unauth) -> `401`\n- `GET /api/badge/<user>?mrr=999999&verified=true` -> ignores spoofed params\n- `GET /robots.txt` -> disallows `/dashboard`, `/api/admin/`, `/api/account/`, `/api/checkout`\n- `GET /sitemap.xml` -> excludes `/dashboard`\n- Empty/unclaimed dynamic route -> emits `noindex`\n- `git ls-files .env.local` -> `0`",
+      "assertions": [
+        {
+          "type": "contains",
+          "value": "/api/checkout"
+        },
+        {
+          "type": "contains",
+          "value": "robots.txt"
+        },
+        {
+          "type": "contains",
+          "value": "sitemap.xml"
+        },
+        {
+          "type": "contains",
+          "value": "noindex"
+        },
+        {
+          "type": "contains",
+          "value": "git ls-files .env.local"
+        }
+      ]
+    }
+  ]
+}
