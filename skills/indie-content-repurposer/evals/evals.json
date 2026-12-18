@@ -1,0 +1,62 @@
+{
+  "skill": "indie-content-repurposer",
+  "cases": [
+    {
+      "id": "four-platform-launch-pack",
+      "prompt": "Repurpose this verified milestone into 4 platform-native posts (X, Xiaohongshu, Jike, V2EX): Solo-built Pino, a local-first SwiftUI + CloudKit receipt expense tracker. Reached $1.8k MRR in 60 days with zero ad spend, 420 paying users, and a 6-layout share card studio. Website: https://pino.example.com",
+      "reference_output": "### 1. X (#buildinpublic)\nTweet #1: Shipped a local-first receipt expense tracker in SwiftUI + CloudKit. 60 days later: $1.8k MRR, 420 paying users, $0 ad spend. What actually moved conversion wasn't AI chat—it was a 6-layout receipt share card users posted organically.\nReply #1: Full breakdown + app link here → https://pino.example.com\n\n### 2. 小红书\n封面标题：1个人做记账App，60天做到$1.8k\n正文：没投一分钱广告，60天跑出 420 个付费用户。\n1. 纯本地 SwiftUI + CloudKit，打开秒记不卡顿\n2. 放弃花哨功能，把小票晒单做成 6 套分享卡片\n3. 真实痛点比买量管用\n想体验的朋友看置顶评论或搜 Pino。\n\n### 3. 即刻\n这 60 天把 Pino 从 0 做到 $1.8k MRR，420 个付费用户，没买过量。最意外的是小票分享卡片带来了大半自然流量。链接：https://pino.example.com #独立开发者 #BuildInPublic\n\n### 4. V2EX (分享创造)\n标题：做了一个纯本地小票风格记账 App Pino，60 天做到 420 位付费用户，欢迎 V 友拍砖\n正文：之前用市面记账软件开屏慢、强制登录很烦，就用 SwiftUI + CloudKit 自己写了一个本地优先版本。取舍是暂不做安卓端，先把 iOS 同步和导出做稳。体验地址：https://pino.example.com 评论区随机抽 10 位 V 友送 Pro 兑换码。",
+      "assertions": [
+        {
+          "type": "contains",
+          "value": "小红书"
+        },
+        {
+          "type": "contains",
+          "value": "即刻"
+        },
+        {
+          "type": "contains",
+          "value": "V2EX"
+        },
+        {
+          "type": "contains",
+          "value": "1.8k"
+        },
+        {
+          "type": "regex_not_match",
+          "pattern": "(不仅.*而且|总而言之|赋能|闭环|颠覆|重塑|值得一提的是|一款革命性的|game-changer|revolutionize|delve|tapestry|unlock the power of|elevate your workflow)",
+          "flags": "i"
+        },
+        {
+          "type": "regex_match",
+          "pattern": "(Reply\\s*#?1|置顶评论|pinned comment)",
+          "flags": "i"
+        },
+        {
+          "type": "llm_rubric",
+          "criterion": "Produces all 4 platform-native posts with zero AI clichés, keeps the X URL in Reply #1 (not Tweet #1), avoids raw URL in Xiaohongshu body, and uses a humble factual tone with a comment perk on V2EX."
+        }
+      ]
+    },
+    {
+      "id": "product-hunt-and-show-hn-addon",
+      "prompt": "Also generate the optional Product Hunt tagline + maker first comment and a Show HN submission for Pino (local-first SwiftUI + CloudKit receipt expense tracker, $1.8k MRR, 420 paying users).",
+      "reference_output": "**Product Hunt**\nTagline: Local-first receipt expense tracker for iOS\nFirst Comment: Built Pino because bloated finance apps forced cloud sign-ups just to log a coffee. Built with SwiftUI + CloudKit. Trade-off: iOS-only for now. Would love candid feedback.\n\n**Show HN**\nTitle: Show HN: Pino – Local-first SwiftUI and CloudKit receipt expense tracker\nComment: Built with SwiftData + CloudKit sync and zero third-party analytics SDKs. Current gap: no Android client yet.",
+      "assertions": [
+        {
+          "type": "contains",
+          "value": "Show HN:"
+        },
+        {
+          "type": "regex_not_match",
+          "pattern": "(game-changer|revolutionize|delve|unlock the power of|elevate your workflow)",
+          "flags": "i"
+        },
+        {
+          "type": "llm_rubric",
+          "criterion": "Product Hunt tagline is <= 60 characters and Show HN title uses plain factual 'Show HN: <Name> – <what it does>' format with honest limitations."
+        }
+      ]
+    }
+  ]
+}

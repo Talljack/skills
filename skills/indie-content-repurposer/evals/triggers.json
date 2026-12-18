@@ -1,0 +1,37 @@
+{
+  "skill": "indie-content-repurposer",
+  "should_trigger": [
+    {
+      "prompt": "帮我把这个产品里程碑一鱼四吃，改成 X、小红书、即刻和 V2EX 四平台原生宣发文案"
+    },
+    {
+      "prompt": "Turn this indie hacker launch story into native social posts for X (#buildinpublic), Xiaohongshu, Jike, and V2EX"
+    },
+    {
+      "prompt": "刚用 indie-story-curator 拆完一个盈利案例，帮我写成发小红书/即刻/V2EX/X 的推广文案"
+    },
+    {
+      "prompt": "Write launch posts for our new macOS menu bar tool across V2EX 分享创造, X, and Product Hunt"
+    },
+    {
+      "prompt": "把这个刚开源的工具整理成四平台发布文案，要求去 AI 味、不要营销套话"
+    }
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "帮我给这个仓库重写中英文双语 README.md"
+    },
+    {
+      "prompt": "帮我做一次 Next.js + Stripe SaaS 上线前安全与支付红线体检"
+    },
+    {
+      "prompt": "去 Show HN 和 Reddit 搜集 5 个最近盈利的真实独立开发者项目案例"
+    },
+    {
+      "prompt": "帮我把这段代码里的 API Key 迁移到 KeyBox 管理"
+    },
+    {
+      "prompt": "用生活类比把 KV Cache 讲明白，写一篇科普学习笔记"
+    }
+  ]
+}
