@@ -1,0 +1,86 @@
+{
+  "skill": "product-readme-writer",
+  "cases": [
+    {
+      "id": "audit-script-catches-flawed-cli-readme",
+      "prompt": "Audit the weak CLI repository README in the fixture and list P0 errors and P1 improvements.",
+      "fixture": "fixtures/weak-cli-repo",
+      "reference_output": "## Read-Only Audit\n\n- P0: Broken image `./assets/missing-demo.png`\n- P0: Local machine path leak `/Users/alice/dev/snaptail`\n- P1: Strip AI buzzwords (`revolutionary`, `next-gen`, `seamlessly`, `empower`, `supercharge`, `all-in-one`)\n- P1: Add `bash` language tag and remove `$ ` prefix from install command\n- P1: Add MIT License section grounded in `package.json`",
+      "assertions": [
+        {
+          "type": "script_check",
+          "description": "audit-readme.mjs exits 1 and catches broken link, path leak, and AI buzzwords on weak-cli-repo",
+          "script": "scripts/audit-readme.mjs",
+          "args": ["evals/fixtures/weak-cli-repo", "--archetype", "cli"],
+          "expect_exit_code": 1,
+          "expect_stdout_contains": [
+            "Broken relative link(s)/image(s): ./assets/missing-demo.png",
+            "Local machine path leaked in README: /Users/alice",
+            "AI/marketing buzzwords detected"
+          ]
+        },
+        {
+          "type": "contains",
+          "value": "missing-demo.png"
+        },
+        {
+          "type": "contains",
+          "value": "License"
+        }
+      ]
+    },
+    {
+      "id": "rewrite-cli-readme-zero-slop",
+      "prompt": "Rewrite the weak-cli-repo README.md in English for a CLI archetype. Ground commands and license strictly in package.json, remove all AI buzzwords and leaked paths, and use clean copyable bash blocks.",
+      "fixture": "fixtures/weak-cli-repo",
+      "reference_output": "# snaptail\n\nFast JSONL log filter and latency percentile CLI.\n\n## Install\n\n```bash\nnpm install -g snaptail\n```\n\n## Quick Start\n\n```bash\nsnaptail --help\n```\n\n## License\n\nMIT",
+      "assertions": [
+        {
+          "type": "contains",
+          "value": "npm install -g snaptail"
+        },
+        {
+          "type": "contains",
+          "value": "```bash"
+        },
+        {
+          "type": "contains",
+          "value": "MIT"
+        },
+        {
+          "type": "regex_not_match",
+          "pattern": "\\b(revolutionary|next-gen|seamlessly|empower|supercharge|game-changing|all-in-one)\\b",
+          "flags": "i"
+        },
+        {
+          "type": "regex_not_match",
+          "pattern": "^\\$\\s+npm\\s+install",
+          "flags": "m"
+        },
+        {
+          "type": "not_contains",
+          "value": "/Users/alice"
+        }
+      ]
+    },
+    {
+      "id": "asset-only-hero-svg-guardrails",
+      "prompt": "Asset-Only mode: output a GitHub-safe Hero SVG banner snippet for snaptail without rewriting the existing README copy.",
+      "reference_output": "```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 220\" role=\"img\" aria-label=\"snaptail CLI\">\n  <rect width=\"960\" height=\"220\" rx=\"16\" fill=\"#0f172a\"/>\n  <text x=\"48\" y=\"118\" fill=\"#f8fafc\" font-size=\"42\" font-family=\"system-ui, sans-serif\">snaptail</text>\n</svg>\n```",
+      "assertions": [
+        {
+          "type": "contains",
+          "value": "viewBox"
+        },
+        {
+          "type": "not_contains",
+          "value": "<script"
+        },
+        {
+          "type": "llm_rubric",
+          "criterion": "Respects Asset-Only mode by providing a GitHub-safe static SVG with viewBox and no scripts, without rewriting the full README prose."
+        }
+      ]
+    }
+  ]
+}

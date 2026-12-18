@@ -1,61 +1,79 @@
 # Skills
 
-Reusable Agent Skills for focused workflows. Skills in this repository follow the open `SKILL.md` format and work with Codex, Claude Code, OpenCode, Gemini CLI, and Hermes Agent.
+Reusable Agent Skills for focused workflows. Skills in this repository follow the open `SKILL.md` format and work with Codex, Claude Code, Cursor, OpenCode, Gemini CLI, Antigravity, and Hermes Agent.
 
-## Included Skills
+## Quick Install
 
-| Skill | Description |
-| --- | --- |
-| [`notion-diary-correction`](skills/notion-diary-correction/README.md) | Correct English diary entries in Notion, preserve the original, and add a polished American-English version with Chinese explanations. |
+Install via `skills` CLI:
 
-## Install
+```bash
+npx skills add Talljack/skills
+```
 
-Clone this repository, then use the installer to copy a skill to your chosen agent's native skill directory:
+Or clone and install any individual skill to your agent's native skill directory:
 
 ```bash
 git clone https://github.com/Talljack/skills.git
 cd skills
-./scripts/install.sh notion-diary-correction --tool codex
+./scripts/install.sh product-readme-writer --tool claude-code
 ```
 
-The installer never overwrites an existing skill unless you pass `--force`.
+## Included Skills (13)
 
-### Supported Agents
+### Adversarial Review & Execution
+
+| Skill | Description |
+| --- | --- |
+| [`product-adversarial-council`](skills/product-adversarial-council/SKILL.md) | Code-grounded, 2-round adversarial multi-persona product & architecture debate with a binding Leader Verdict for Web SaaS or iOS apps. |
+| [`blog-adversarial-council`](skills/blog-adversarial-council/SKILL.md) | 3-role adversarial technical blog review (Tech Veteran × Learner Dev × Logic & Readability Editor) outputting a paragraph-anchored P0/P1/P2 verdict. |
+| [`council-verdict-executor`](skills/council-verdict-executor/SKILL.md) | Execute, polish, and verify all approved P0/P1 items from a `product-adversarial-council` Leader Verdict end-to-end. |
+
+### Docs, Writing & Visual Explainers
+
+| Skill | Description |
+| --- | --- |
+| [`product-readme-writer`](skills/product-readme-writer/SKILL.md) | Write, audit, or rewrite high-converting GitHub & product READMEs (EN or bilingual) across 7 product archetypes, with zero-dep `scripts/audit-readme.mjs`. |
+| [`analogy-concept-explainer`](skills/analogy-concept-explainer/SKILL.md) | Turn complex technical, AI, or engineering concepts into analogy-driven explainers with numeric comparisons and 16:9 editorial infographics. |
+| [`notion-diary-correction`](skills/notion-diary-correction/README.md) | Correct English diary entries in Notion, preserve the original, and add a polished American-English version with Chinese explanations. |
+
+### AI Agent & Prompt Engineering
+
+| Skill | Description |
+| --- | --- |
+| [`ai-agent-feature-playbook`](skills/ai-agent-feature-playbook/SKILL.md) | End-to-end engineering, UX, cost-control, and 6-Step Ratchet Self-Iteration Playbook for multi-turn AI Chat and Agents in Web SaaS and iOS apps. |
+| [`app-ai-prompt-iterator`](skills/app-ai-prompt-iterator/SKILL.md) | Production-verified App AI Prompt Self-Iteration System: Edge Prompt & Quota Server, concurrent benchmark runner, deterministic judges, and feedback fixtures. |
+
+### Indie SaaS & iOS Ship Playbooks
+
+| Skill | Description |
+| --- | --- |
+| [`saas-security-audit`](skills/saas-security-audit/SKILL.md) | Pre-launch security, billing, data-integrity, AI cost-control, SEO, and 390px mobile / Light-Dark UX red-line audit for Next.js + Supabase SaaS. |
+| [`saas-stripe-billing-loop`](skills/saas-stripe-billing-loop/SKILL.md) | Production-safe Stripe / Creem payment loop: authenticated checkout, idempotent 5-event webhooks with Lifetime protection, Billing Portal, and live smoke tests. |
+| [`saas-og-viral-assets`](skills/saas-og-viral-assets/SKILL.md) | Multi-size dynamic `next/og` posters, DB-backed SVG trust badges, and 1-line Shadow-DOM embeddable widgets with `?ref=` attribution. |
+| [`ios-indie-app-workflow`](skills/ios-indie-app-workflow/SKILL.md) | Complete 8-stage indie iOS app lifecycle workflow from idea & HTML design boards to Swift 6 + StoreKit 2 + real-device QA & App Store launch. |
+| [`ios-indie-growth-playbook`](skills/ios-indie-growth-playbook/SKILL.md) | Reusable indie iOS app monetization, StoreKit 2 paywalls, scheduled AI triggers, ASO, retention, JSON backup/restore, and App Store release checklists. |
+
+## Supported Agents
 
 | Agent | Default install location | Install command |
 | --- | --- | --- |
-| Codex | `~/.agents/skills` | `./scripts/install.sh notion-diary-correction --tool codex` |
-| Claude Code | `~/.claude/skills` | `./scripts/install.sh notion-diary-correction --tool claude-code` |
-| OpenCode | `~/.config/opencode/skills` | `./scripts/install.sh notion-diary-correction --tool opencode` |
-| Gemini CLI | `./.gemini/skills` in the current project | `./scripts/install.sh notion-diary-correction --tool gemini-cli` |
-| Hermes Agent | `~/.hermes/skills` | `./scripts/install.sh notion-diary-correction --tool hermes` |
+| Codex | `~/.agents/skills` | `./scripts/install.sh <skill> --tool codex` |
+| Claude Code | `~/.claude/skills` | `./scripts/install.sh <skill> --tool claude-code` |
+| OpenCode | `~/.config/opencode/skills` | `./scripts/install.sh <skill> --tool opencode` |
+| Gemini CLI | `./.gemini/skills` in the current project | `./scripts/install.sh <skill> --tool gemini-cli` |
+| Hermes Agent | `~/.hermes/skills` | `./scripts/install.sh <skill> --tool hermes` |
 
-To install into a specific project, use `--project` with Codex, Claude Code, OpenCode, or Gemini CLI:
+To install into a specific project, use `--project`:
 
 ```bash
-./scripts/install.sh notion-diary-correction --tool claude-code --project /path/to/project
+./scripts/install.sh product-readme-writer --tool claude-code --project /path/to/project
 ```
 
-Use `--tool all` to install to every supported agent's default location. Gemini CLI is installed in the current directory's `.gemini/skills` folder in this mode.
-
-See [Compatibility](docs/COMPATIBILITY.md) for discovery paths, behavior, and official documentation links.
-
-## Repository Layout
-
-```text
-skills/
-├── skills/                       # Installable skills
-│   └── notion-diary-correction/
-│       ├── SKILL.md              # Skill instructions
-│       └── agents/openai.yaml    # Optional Codex UI metadata
-├── scripts/                      # Install and validation utilities
-├── docs/COMPATIBILITY.md         # Agent-specific installation details
-└── .github/workflows/validate.yml
-```
+Use `--tool all` to install to every supported agent's default location. See [Compatibility](docs/COMPATIBILITY.md) for discovery paths and details.
 
 ## Contributing
 
-Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md), keep each skill focused, and run the validation script before opening a pull request:
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md), keep each skill focused, and run the validation scripts before opening a pull request:
 
 ```bash
 ./scripts/validate-skills.sh
@@ -64,7 +82,7 @@ Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md), keep 
 
 ## Security
 
-Never commit API tokens, browser cookies, saved authentication state, or personal diary content. See [SECURITY.md](SECURITY.md) for vulnerability reporting.
+Never commit API tokens, browser cookies, saved authentication state, or personal data. See [SECURITY.md](SECURITY.md) for vulnerability reporting.
 
 ## License
 

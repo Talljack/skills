@@ -1,0 +1,37 @@
+{
+  "skill": "blog-adversarial-council",
+  "should_trigger": [
+    {
+      "prompt": "帮我评审这篇技术博客草稿，让技术大拿和小白对抗讨论一下，看看新手能不能看懂"
+    },
+    {
+      "prompt": "发布前做一次博客对抗讨论，检查有没有技术硬伤、逻辑跳步和 AI 味"
+    },
+    {
+      "prompt": "帮我审一下这篇博客，按 P0/P1/P2 输出带段落定位的改稿判决书"
+    },
+    {
+      "prompt": "大拿和小白审稿：这篇关于 LoRA 微调的文章发出去对普通开发者到底有没有用？"
+    },
+    {
+      "prompt": "Review this technical blog draft with a 2-round adversarial council (senior architect vs learner dev vs editor) before publishing"
+    }
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "帮我用生活类比从零写一篇解释 Transformer 的科普文章"
+    },
+    {
+      "prompt": "对我们这个 iOS App 代码库做一次产品架构与商业化对抗评审"
+    },
+    {
+      "prompt": "帮我给这个 GitHub 仓库重写中英文双语 README"
+    },
+    {
+      "prompt": "把这篇文章改写成小红书、即刻、V2EX 和 X 的四平台推文"
+    },
+    {
+      "prompt": "帮我做一次 Next.js SaaS 的上线前安全体检"
+    }
+  ]
+}

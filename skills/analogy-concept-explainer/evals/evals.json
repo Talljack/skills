@@ -1,0 +1,54 @@
+{
+  "skill": "analogy-concept-explainer",
+  "cases": [
+    {
+      "id": "quick-chat-kv-cache-analogy",
+      "prompt": "用类比讲懂大模型推理里的 KV Cache 是啥？",
+      "reference_output": "一句话：KV Cache 就是把已经算过的上下文笔记记在草稿纸上，每吐一个新字不用把前面的书重头再读一遍。\n\n生活类比：写长篇续写时，没有 KV Cache 等于每写 1 个新字都要把前面 2000 字重新精读一遍；开了 KV Cache 等于把前文每句话的重点（Key/Value）提前抄在便利贴上，新字直接翻便利贴。\n类比边界：便利贴会越贴越厚，真实推理里上下文太长会把显存（VRAM）撑爆。\n\n真账对比：生成 1000 个 token 时，不用缓存要重复做约 50 万次前文计算，开启后降到线性增长，单步延迟从百毫秒级降到十毫秒级。\n易混坑：KV Cache 省的是推理计算量，不是模型权重压缩，它反而会额外吃掉显存。",
+      "assertions": [
+        {
+          "type": "script_check",
+          "description": "publish_notion.py CLI help runs cleanly with exit 0",
+          "script": "scripts/publish_notion.py",
+          "args": ["--help"],
+          "expect_exit_code": 0,
+          "expect_stdout_contains": ["--token-file", "--parent-id", "--markdown"]
+        },
+        {
+          "type": "regex_match",
+          "pattern": "(边界|到此为止|局限|显存)",
+          "flags": "i"
+        },
+        {
+          "type": "regex_not_match",
+          "pattern": "(值得注意的是|总而言之|是一种基于.*的范式)",
+          "flags": "i"
+        },
+        {
+          "type": "llm_rubric",
+          "criterion": "Uses Quick Chat mode (~300 chars), opens with a 1-sentence anchor, gives one concrete everyday analogy with an explicit analogy boundary, includes a real numeric comparison, and calls out one common misconception."
+        }
+      ]
+    },
+    {
+      "id": "full-study-note-tables-and-cheat-sheet",
+      "prompt": "写一篇完整笔记讲清楚 RAG（检索增强生成），要能写进博客，包含真账对比和常用参数速查表。",
+      "reference_output": "一句话定锚：RAG 就是让大模型开卷考试——答题前先按语义把最相关的资料贴进考卷。\n\n### 真账对比\n| 方案 | 知识更新耗时 | 幻觉率 | 单次成本 |\n| --- | --- | --- | --- |\n| 全量微调 | 数小时~数天 | 中高 | 高 |\n| RAG 增量入库 | 秒级~分钟级 | 低（可溯源） | 低 |\n\n### 参数速查表\n| 参数名 | 大白话含义 + 调大/调小会怎样 | 常用起点 |\n| --- | --- | --- |\n| chunk_size | 切块大小；太大掺噪声，太小丢上下文 | 300–500 tokens |\n| top_k | 召回条数；太大挤爆窗口，太小漏答案 | 3–5 |",
+      "assertions": [
+        {
+          "type": "contains",
+          "value": "| --- |"
+        },
+        {
+          "type": "regex_match",
+          "pattern": "(top_k|chunk|overlap|temperature)",
+          "flags": "i"
+        },
+        {
+          "type": "llm_rubric",
+          "criterion": "Follows Full Study Note mode with an everyday analogy + boundary, a side-by-side numeric comparison Markdown table, and a parameter cheat sheet Markdown table explaining what breaks when tuned too high/low."
+        }
+      ]
+    }
+  ]
+}

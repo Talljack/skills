@@ -1,0 +1,37 @@
+{
+  "skill": "analogy-concept-explainer",
+  "should_trigger": [
+    {
+      "prompt": "用类比讲懂 KV Cache 是什么，别讲一堆学术名词"
+    },
+    {
+      "prompt": "帮我写一篇类比学习文章讲清楚 LoRA 微调，配一张 16:9 信息图并写进 Notion"
+    },
+    {
+      "prompt": "通俗解释 FlashAttention 的原理，最好能算一笔显存真账"
+    },
+    {
+      "prompt": "我还没学会 RAG 和微调的区别，一步步教我顺便考考我"
+    },
+    {
+      "prompt": "Turn Speculative Decoding into a crystal-clear analogy explainer note with a side-by-side numeric comparison"
+    }
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "帮我给这个开源 CLI 仓库写中英文双语 README"
+    },
+    {
+      "prompt": "帮我审一下这篇已经写好的技术博客草稿，看看有没有硬伤"
+    },
+    {
+      "prompt": "把这次产品发版改写成小红书、即刻、V2EX 和 X 的推广文案"
+    },
+    {
+      "prompt": "上线前体检一下我们的 Next.js + Supabase + Stripe SaaS"
+    },
+    {
+      "prompt": "帮我把本地的 OpenAI API Key 存进 KeyBox"
+    }
+  ]
+}

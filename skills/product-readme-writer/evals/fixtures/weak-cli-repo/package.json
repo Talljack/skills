@@ -1,0 +1,9 @@
+{
+  "name": "snaptail",
+  "version": "0.4.2",
+  "description": "Fast JSONL log filter and latency percentile CLI",
+  "bin": {
+    "snaptail": "./bin/snaptail.js"
+  },
+  "license": "MIT"
+}
