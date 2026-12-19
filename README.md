@@ -18,7 +18,7 @@ cd skills
 ./scripts/install.sh product-readme-writer --tool claude-code
 ```
 
-## Included Skills (18)
+## Included Skills (19)
 
 ### Adversarial Review & Execution
 
@@ -59,6 +59,7 @@ cd skills
 | Skill | Description |
 | --- | --- |
 | [`keybox-secrets`](skills/keybox-secrets/SKILL.md) | Zero-leak secrets workflow for AI Agents using KeyBox (`keybox` MCP server and `kb` CLI) so plaintext API keys never enter LLM context or `.env` files. |
+| [`indie-first-dollar`](skills/indie-first-dollar/SKILL.md) | $0 to $1 indie hacker launch & conversion workflow powered by indiehackers.cv: 5-second landing page roast, direct Hero rewrite, pre-launch red-line scan, and 6-platform anti-ban launch copy. |
 | [`indie-content-repurposer`](skills/indie-content-repurposer/SKILL.md) | Repurpose a single product launch, milestone, or curated tool into platform-native, zero-AI-cliché posts for X, Xiaohongshu, Jike, and V2EX. |
 | [`indie-story-curator`](skills/indie-story-curator/SKILL.md) | Discover, verify, and synthesize real profitable indie hacker projects and founder growth stories into structured bilingual teardowns. |
 | [`indie-toolkit-curator`](skills/indie-toolkit-curator/SKILL.md) | Discover, filter, deduplicate, and structure high-signal indie dev tools, Agent Skills, MCP servers, and AI cost-control utilities. |
