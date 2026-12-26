@@ -1,76 +1,102 @@
 ---
 name: keybox-secrets
-description: Use KeyBox (`keybox` MCP server and `kb` CLI) whenever a task needs API keys, tokens, multi-account credentials, OAuth secrets, website logins, or developer notes (like IPs/ports). Guarantees zero plaintext secrets ever enter the LLM context window, chat logs, or `.env` files.
+description: Use KeyBox (`keybox` MCP server and `kb` CLI) whenever a task needs API keys, tokens, multi-account credentials, OAuth secrets, or developer notes (like IPs/ports). Guarantees zero plaintext secrets ever enter the LLM context window, chat logs, or `.env` files.
 ---
 
 # KeyBox — Zero-Leak Secrets Workflow for AI Agents
 
-The user stores all API keys, multi-account tokens, OAuth credentials, project signing passwords, website logins, and dev notes in **KeyBox** (macOS encrypted vault + Touch ID broker).
+Use **KeyBox** (macOS encrypted vault + Touch ID broker) whenever a coding, deployment, or API task requires credentials, tokens, or project environment variables.
 
 ## Hard Security Rules (NEVER Violate)
+
 1. **NEVER ask the user to paste raw API keys, tokens, or passwords into chat.**
-2. **NEVER read plaintext secret files** (`test.txt`, `.env`, `.env.local`, `.env.production`) when KeyBox is available.
-3. **NEVER attempt to extract or print raw secret values** into the LLM context window (`kb get` and `kb copy` are human-only TTY + Touch ID commands and are intentionally blocked for agents).
-4. **ALWAYS use KeyBox handles (`slug`)** + runtime child-process injection or brokered HTTP requests so secrets stay strictly in memory and outputs are automatically redacted.
+2. **NEVER read plaintext secret files** (`.env`, `.env.local`, `.env.production`, `secrets.json`) when KeyBox is available.
+3. **NEVER attempt to print or extract raw secret values** into the LLM context window (`kb get` and `kb copy` require an interactive human TTY + Touch ID and are intentionally blocked for agents).
+4. **ALWAYS use KeyBox handles (`slug`)** with runtime child-process injection or brokered HTTP requests so secrets exist strictly in memory and outputs are automatically redacted.
 
 ## Step-by-Step Usage
 
-### 1. Discover Available Secrets by Natural Language
-Prefer the `keybox` MCP server when loaded; otherwise use `kb` CLI:
-- **MCP**: `keybox_list_entries(query: "<natural language, account, project, or provider>")`
-  - Matches across `slug`, `title`, `provider`, `account`, `project`, `tags`, and natural-language `notes` (descriptions).
+### 1. Discover Available Secrets (Zero-Plaintext Metadata)
+
+Prefer the `keybox` MCP server when loaded; otherwise use the `kb` CLI:
+
+- **MCP**: `keybox_list_entries(query: "<provider, project, account, or natural-language note>")`
 - **CLI**:
   ```bash
-  kb search "wheremymoney resend" --json
-  kb ls --provider supabase --json
-  kb show stripe/test --json
+  kb search "stripe test" --json
+  kb ls --provider openai --json
+  kb show openai/prod --json
   ```
-Only metadata, field names, default environment variable names, and masked previews (`sk_tes...sv81`) are returned.
+
+Only metadata, field keys, default environment variable names, and masked previews (`sk-pro...9a2f`) are returned. Website logins, Passkeys, and bank cards are hidden from MCP by default.
 
 ### 2. Read Non-Secret Dev Notes & Public Metadata
-For non-secret notes (e.g. `note/福田文体中心` IP address) or public credential fields (`client_id`, `username`, `url`, `NEXT_PUBLIC_*`):
-- **MCP**: `keybox_get_public_info(slug: "note/福田文体中心")` or `keybox_get_public_info(slug: "oauth/indie-hackers", field: "client_id")`
-- **CLI**: `kb get note/福田文体中心`
 
-*(Requesting any secret field via `keybox_get_public_info` is intentionally denied by policy.)*
+For non-secret notes (such as staging hostnames or ports) or public fields (`client_id`, `username`, `url`, `NEXT_PUBLIC_*`):
 
-### 3. Execute Commands with Secrets (Zero-Leak Child Process Injection)
+- **MCP**: `keybox_get_public_info(slug: "note/staging-bastion")` or `keybox_get_public_info(slug: "oauth/github-app", field: "client_id")`
+- **CLI**: `kb get note/staging-bastion`
+
+*(Requesting any secret field via `keybox_get_public_info` is denied by policy.)*
+
+### 3. Execute Commands with Secrets (Memory-Only Child Injection)
+
 - **MCP** (preferred):
   ```json
-  keybox_run_command({
-    "refs": ["openai/prod", "resend/wheremymoney"],
+  {
+    "refs": ["openai/prod", "stripe/test"],
     "command": "pnpm test",
-    "cwd": "/path/to/project"
-  })
+    "cwd": "./packages/api"
+  }
   ```
+  *(Tool: `keybox_run_command`)*
+
 - **CLI**:
   ```bash
-  # Inject default env vars automatically
-  kb run -w openai/prod -w resend/wheremymoney -- pnpm test
+  # Inject default environment variables automatically
+  kb run -w openai/prod -w stripe/test -- pnpm test
 
   # Custom env var mapping (`slug:CUSTOM_ENV` or `slug.field:CUSTOM_ENV`)
-  kb run -w 轻巧盒子-app/default:QINGQIAO_SECRET -- ./deploy.sh
+  kb run -w resend/prod:RESEND_API_KEY -- ./scripts/smoke-test.sh
 
-  # Auto-load project `.keybox.toml` (safe to commit to Git; contains only slug refs)
-  kb run -- pnpm dev
+  # Auto-load trusted project `.keybox.toml` (safe to commit; contains only slug handles)
+  kb run -- npm run dev
   ```
-- KeyBox triggers a macOS Touch ID / approval popup when needed, injects secrets strictly into child-process memory, and streams `stdout`/`stderr` through `StreamRedactor` (replacing raw, URL-encoded, and Base64 secret occurrences with `[REDACTED:<slug>]`).
+
+KeyBox prompts for macOS Touch ID approval when required, injects secrets strictly into child-process memory, and filters `stdout`/`stderr` through real-time stream redaction (replacing raw, URL-encoded, and Base64 secret values with `[REDACTED:<slug>]`).
 
 ### 4. Make Authenticated HTTP Requests Without Shell Leakage
-- **MCP**:
+
+- **MCP** (`keybox_http_request`):
   ```json
-  keybox_http_request({
+  {
     "method": "GET",
     "url": "https://api.stripe.com/v1/balance",
     "headers": {
       "Authorization": "Bearer {{stripe/test}}"
     }
-  })
+  }
   ```
-  Placeholders `{{slug}}` and `{{slug.field}}` are expanded strictly in memory and redacted from response headers/body.
+  Placeholders `{{slug}}` and `{{slug.field}}` expand in the local KeyBox Broker after domain allowlist verification and Touch ID approval.
 
-### 5. Help Users Tag/Describe Entries for Future Discovery
-If an entry lacks a clear natural-language description, suggest or run:
-```bash
-kb describe <slug> "用于 WhereMyMoney 生产环境发邮件"
-```
+### 5. Bootstrap Zero-`.env` Repositories, Guard Commits & Sync to Cloud
+
+- Auto-wire Claude Code, Cursor, Codex CLI, Windsurf, and Antigravity to KeyBox MCP:
+  ```bash
+  kb setup
+  ```
+- Scan a repository for hardcoded secrets / `.env` exposure (zero plaintext printed) and install a `<15ms` Git pre-commit guard:
+  - **MCP**: `keybox_scan_repo(path: "./")`
+  - **CLI**:
+    ```bash
+    kb scan
+    kb guard install
+    ```
+- Migrate `.env.local` / `.env.production` into multi-environment `.keybox.toml` (`[env]` + `[env.prod]`) and push secrets via in-memory `stdin` to Vercel, GitHub Actions, or Cloudflare Workers:
+  ```bash
+  kb init
+  kb init --env prod --from .env.production
+  kb trust
+  kb run -- npm run dev
+  kb push vercel --env prod
+  ```
