@@ -11,7 +11,7 @@ description: >-
 
 # App AI Prompt Self-Iteration Playbook (应用内 AI 提示词自迭代手册)
 
-Ship in-app AI features (e.g. **拾票 Pino** finance recaps, **日迹 Daytrace** mood/journal summaries, **HIBI** health/habit coaches, **Rove** travel/life logs, smart note parsers) that feel sharp, human, grounded, and cheap — and iterate them to 98–100% pass in minutes without App Store review.
+Ship in-app AI features (e.g. **拾票 Pino** finance recaps, **日迹 DayMark** mood/journal summaries, **HIBI** health/habit coaches, **Rove** travel/life logs, smart note parsers) that feel sharp, human, grounded, and cheap — and iterate them to 98–100% pass in minutes without App Store review.
 
 > Scope note: Use `ai-agent-feature-playbook` for multi-turn RAG chat architecture and UI; use this skill for **single-shot / structured in-app AI prompt design, eval-driven self-iteration, and Edge prompt hot-deployment**.
 
@@ -41,7 +41,7 @@ Copy-adapt these 4 decoupled components for any indie app (e.g., under `Server/`
 
 ## Project File Convention & Discovery Order
 
-When activating this skill in any app repo (Pino, Daytrace, HIBI, Rove, etc.), follow this fixed layout so fixtures, baselines, and live feedback are always found and persisted consistently:
+When activating this skill in any app repo (Pino, DayMark, HIBI, Rove, etc.), follow this fixed layout so fixtures, baselines, and live feedback are always found and persisted consistently:
 
 - **Discovery Order (Read First on Activation)**:
   1. **Eval Runner & Core Question Bank**: `Server/scripts/eval_prompts.py` (fallback: `scripts/eval_prompts.py`) — if missing, scaffold it from this skill's 6-category template.
@@ -128,7 +128,7 @@ python3 scripts/eval_prompts.py --workers 10 --from-feedback
 
 **6-Category Universal Scenario Matrix (50+ scenarios × 3 personas = 150+ live cases)**:
 
-| # | Category (Weight) | Pino (Finance) Examples | Daytrace / HIBI / Rove Examples |
+| # | Category (Weight) | Pino (Finance) Examples | DayMark / HIBI / Rove Examples |
 | :--- | :--- | :--- | :--- |
 | **1** | **Everyday routine (20%)** | Commute + lunch + coffee; groceries; car charging/parking; haircut | Regular workday check-ins, routine steps/sleep, casual city walk |
 | **2** | **Sparse 1-item day (15%)** | Single ¥22 box lunch or $18.40 Trader Joe's (stay crisp, no invented trends) | Single 1-line evening note or 1 completed habit (no padded filler) |
