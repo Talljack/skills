@@ -26,6 +26,15 @@ while IFS= read -r skill_file; do
   fi
 done < <(find skills -type f -name SKILL.md | sort)
 
+# Guard against personal device IDs, local paths, and private infrastructure leaks
+privacy_pattern='([0-9A-Fa-f]{8}-[0-9A-Fa-f]{16}|/Users/yugangcao|talljack\.me|com\.talljack|youxuplan\.top|Talljack/ios-indie-starter|verify_yg_device)'
+while IFS= read -r content_file; do
+  if grep -En "$privacy_pattern" "$content_file" >&2; then
+    echo "Private/personal identifier leak detected in: $content_file" >&2
+    status=1
+  fi
+done < <(find skills -type f ! -path '*/evals/fixtures/*' | sort)
+
 if [[ "$status" -eq 0 ]]; then
   echo "All skills passed validation."
 fi
