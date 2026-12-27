@@ -28,7 +28,7 @@ Use whenever you are:
 
 ## System Architecture (4 Production-Verified Components)
 
-Copy-adapt these 4 decoupled components for any indie app (reference implementation: `pino/Server`):
+Copy-adapt these 4 decoupled components for any indie app (e.g., under `Server/`):
 
 | # | Component | Concrete Spec & Responsibilities |
 | :--- | :--- | :--- |
